@@ -1,0 +1,83 @@
+from django.db import models
+
+# Create your models here.
+
+class Imagen(models.Model):
+    pass
+
+
+class Categoria(models.Model):
+    nombre = models.CharField(max_length=50)
+
+    class Meta:
+        verbose_name = "Categoria"
+        verbose_name_plurarl = "Categorias"
+
+    def __str__(self):
+        return f'Categoria: {self.nombre}'
+
+
+class Descuento(model.class):
+    tipo_descuentoo = (
+        ('porcentaje', 'Porcentaje'),
+        ('fijo', 'Fijo')
+    )
+
+
+    nombre = models.CharField(max_length=20)
+    valor = models.DecimalField(max_digits=5,decimal_places=2)
+    tipo =  models.CharField(max_length=10, choices=tipo_descuento, default='porcentaje')
+
+
+class Producto(models.Model):
+    nombre = models.CharField(max_length=100)
+    descripcion =  models.TextField()
+    descripcion_cortan = models.CharField(max_length=100)
+    categoria = models.ForeignKey(Categoria, on_delete=models.CASCADE, related_name="Productos")
+    imagen_principal = models.ImageField(upload_to='imagenes_productos/')
+    
+    class Meta:
+        verbose_name = "Producto"
+        verbose_name_plural = "Productos"
+
+    def __str__(self):
+        return f'{self.nombre}'
+
+class Impuesto(models.Model):
+
+    tipo_impuesto = (
+        ('porcentaje', 'Porcentaje'),
+        ('fijo', 'Fijo')
+    )
+
+    nombre = models.CharField(max_length=50)
+    valor = models.DecimalField(max_digits=5, decimal_places = 2)
+    tipo =  models.CharField(max_length=10, choices=tipo_impuesto, default='porcentaje')
+
+    class Meta:
+
+        verbose_name = "Impuesto"
+        verbose_name_plural = "Impuestos"
+
+    def __str__(self):
+        return f'{self.nombre}'
+
+class SubProducto(models.Model):
+    pass
+
+
+class PagoEfectivo(models.Model):
+    pass
+
+class PagoPunto(models.Model):
+    pass 
+
+class PagoMovil(models.Model):
+    pass
+
+class InformaiconDePago(models.Model):
+    pass
+
+class Orden(models.Model):
+    pass
+
